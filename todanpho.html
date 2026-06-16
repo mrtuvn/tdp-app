@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phiếu lấy ý kiến hộ gia đình – Phường Ô Chợ Dừa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --do:#C8102E; --do-dam:#9E0C24; --muc:#1B1F2A; --xam:#5A6275;
+    --nen:#F1F3F6; --the:#FFFFFF; --vien:#DDE1E8; --vang:#FFCD00;
+    --dong-y:#157347; --dong-y-nen:#E7F4EC; --khong:#B23A2E; --khong-nen:#FBECEA;
+    --xanh:#0B5FB0; --xanh-nen:#EAF1FB;
+    --r:14px; --bong:0 1px 2px rgba(20,25,40,.06), 0 8px 24px rgba(20,25,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--nen);color:var(--muc);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+   img, picture, video, canvas, svg {display: block;max-width: 100%;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+  .quoc-huy{background:linear-gradient(180deg,var(--do),var(--do-dam));color:#572b2b}
+  .quoc-huy .inner{max-width:680px;margin:0 auto;padding:18px 16px 16px;display:flex;gap:14px;align-items:center}
+  .sao{flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;font-size:30px;color:var(--vang);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+  .quoc-huy h1{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+  .quoc-huy p{margin:2px 0 0;font-size:13px;opacity:.92;font-weight:500}
+  .buoc-bar{display:flex;gap:8px;margin:18px 0 6px;font-size:13px;color:var(--xam);font-weight:600}
+  .buoc-bar span{display:flex;align-items:center;gap:6px}
+  .buoc-bar .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--vien);font-size:12px}
+  .buoc-bar .on .num{background:var(--do);border-color:var(--do);color:#fff}
+  .buoc-bar .on{color:var(--do)}
+  .buoc-bar .vach{flex:1;height:2px;background:var(--vien);align-self:center}
+  .card{background:var(--the);border:1px solid var(--vien);border-radius:var(--r);box-shadow:var(--bong);padding:22px;margin-top:14px}
+  .tieu-de{text-align:center;margin:6px 0 2px}
+  .tieu-de h2{margin:0;font-size:21px;font-weight:700;color:var(--do)}
+  .tieu-de .sub{font-size:15px;color:var(--xam);margin-top:4px;font-weight:500}
+  .meta{font-size:13.5px;color:var(--xam);text-align:center;margin-top:8px;font-style:italic}
+  label.lab{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+  .req{color:var(--do)}
+  input[type=text],select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--vien);border-radius:10px;background:#fff;color:var(--muc)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%235A6275' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--do);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+  textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--vien);border-radius:10px;resize:vertical;min-height:64px}
+
+  .grid-to{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;margin-top:14px}
+  .o-to{appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:16px 8px;border:1.5px solid var(--vien);border-radius:12px;background:#fff;color:var(--muc);transition:.12s;text-align:center}
+  .o-to:hover{border-color:var(--do);color:var(--do)}
+  .o-to.sel{background:var(--do);border-color:var(--do);color:#fff}
+
+  .bang-bao{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15.5px;line-height:1.5}
+  .bao-ok{background:var(--dong-y-nen);border:1.5px solid var(--dong-y);color:#0f5132}
+  .bao-ok b{color:var(--dong-y);font-size:19px}
+  .bao-tach{background:#FFF6E6;border:1.5px solid #E0A800;color:#7a5b00}
+  .bao-tach b{color:#9E0C24}
+
+  .ds-ungvien{display:grid;gap:10px;margin-top:12px}
+  .uv{cursor:pointer;border:1.5px solid var(--vien);border-radius:10px;padding:13px 14px;background:#fff;font-weight:600;display:flex;gap:10px;align-items:center}
+  .uv .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--vien);flex:0 0 auto}
+  .uv.act{border-color:var(--do);background:var(--khong-nen);color:var(--do)}
+  .uv.act .tick{border-color:var(--do);background:var(--do);box-shadow:inset 0 0 0 3px #fff}
+  .uv small{display:block;font-weight:400;font-size:12.5px;color:var(--xam);margin-top:2px}
+
+  .noi-dung{border:1.5px solid var(--vien);border-radius:12px;padding:16px;margin-top:8px;background:#FBFBFC}
+  .noi-dung .stt{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--do);color:#fff;font-weight:700;font-size:14px;margin-right:8px;flex:0 0 auto}
+  .nd-head{display:flex;align-items:flex-start;font-weight:600;font-size:16.5px;line-height:1.45}
+  .chon-y{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+  .opt{cursor:pointer;border:1.5px solid var(--vien);border-radius:10px;padding:13px 10px;text-align:center;font-weight:600;background:#fff;display:flex;gap:8px;justify-content:center;align-items:center}
+  .opt input{position:absolute;opacity:0;width:0;height:0}
+  .opt .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--vien);flex:0 0 auto}
+  .opt.dy.act{background:var(--dong-y-nen);border-color:var(--dong-y);color:var(--dong-y)}
+  .opt.dy.act .tick{border-color:var(--dong-y);background:var(--dong-y);box-shadow:inset 0 0 0 3px #fff}
+  .opt.kh.act{background:var(--khong-nen);border-color:var(--khong);color:var(--khong)}
+  .opt.kh.act .tick{border-color:var(--khong);background:var(--khong);box-shadow:inset 0 0 0 3px #fff}
+  .nd-y-khac label{font-size:13.5px;color:var(--xam);font-weight:500}
+  .cam-ket{font-size:14.5px;color:var(--xam);background:#F6F7F9;border-left:3px solid var(--do);padding:12px 14px;border-radius:0 8px 8px 0;margin-top:16px}
+  .nut{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button.btn{flex:1;min-width:140px;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:15px;border-radius:12px;border:none}
+  .btn-chinh{background:var(--do);color:#fff}.btn-chinh:hover{background:var(--do-dam)}
+  .btn-chinh:disabled{opacity:.5;cursor:default}
+  .btn-phu{background:#fff;color:var(--muc);border:1.5px solid var(--vien)}.btn-phu:hover{border-color:var(--do);color:var(--do)}
+  .quay{background:none;border:none;color:var(--xanh);font:inherit;font-weight:600;cursor:pointer;padding:8px 0;font-size:15px}
+  .link-phu{display:block;text-align:center;margin-top:14px;color:var(--xanh);font-weight:600;font-size:14.5px;cursor:pointer;background:none;border:none;width:100%}
+  .loi{color:var(--khong);font-size:14px;font-weight:600;margin-top:8px;display:none}
+  .xong{text-align:center;padding:30px 16px}
+  .xong .ic{width:74px;height:74px;border-radius:50%;background:var(--dong-y-nen);color:var(--dong-y);display:grid;place-items:center;font-size:40px;margin:0 auto 14px}
+  .xong h2{color:var(--dong-y);margin:0 0 6px}
+  .ghi-chu{font-size:13px;color:var(--xam);margin-top:18px;line-height:1.6}
+  .ghi-chu b{color:var(--muc)}
+  .admin-link{text-align:center;margin-top:22px}
+  .admin-link button{background:none;border:none;color:var(--xam);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+  .admin .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  table.dl{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;display:block;overflow:auto}
+  table.dl th,table.dl td{border:1px solid var(--vien);padding:6px 8px;text-align:left;white-space:nowrap}
+  table.dl th{background:#F6F7F9;font-weight:600}
+  #qrbox{display:flex;justify-content:center;margin-top:12px}
+  .pill{display:inline-block;background:var(--xanh-nen);color:var(--xanh);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+
+  .print-only{display:none}
+  @media print{
+    @page{size:A4;margin:14mm 16mm}
+    body{background:#fff;font-size:13px;color:#000}
+    .app,.quoc-huy{display:none !important}
+    .print-only{display:block}
+    .pp-head{display:flex;justify-content:space-between;text-align:center;font-size:12px}
+    .pp-head .c{width:48%}.pp-head b{display:block;text-transform:uppercase}
+    .pp-line{border-bottom:1px solid #000;width:120px;margin:2px auto 0}
+    .pp-title{text-align:center;margin:14px 0 2px;font-weight:700;font-size:14px;text-transform:uppercase}
+    .pp-sub{text-align:center;font-weight:700;font-size:13px}
+    .pp-note-it{text-align:center;font-style:italic;font-size:11.5px;margin:4px 0 12px}
+    .pp-field{margin:6px 0}
+    .pp-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+    .pp-tbl th,.pp-tbl td{border:1px solid #000;padding:5px 6px;vertical-align:top}
+    .pp-tbl th{text-align:center;font-weight:700}
+    .pp-sign{display:flex;justify-content:flex-end;margin-top:18px;text-align:center}
+    .pp-sign .b{width:60%;font-style:italic}.pp-sign b{font-style:normal;text-transform:uppercase}
+    .pp-ghi{font-size:11px;font-style:italic;margin-top:16px;line-height:1.5}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="quoc-huy"><div class="inner">
+    <div class="sao">★</div>
+    <div><h1>UBND PHƯỜNG Ô CHỢ DỪA</h1><p>Lấy ý kiến hộ gia đình về phương án sắp xếp Tổ dân phố</p></div>
+  </div></header>
+
+  <div class="wrap">
+    <div class="buoc-bar" id="buocBar">
+      <span class="b1 on"><i class="num">1</i> Xác định tổ</span><i class="vach"></i>
+      <span class="b2"><i class="num">2</i> Cho ý kiến</span><i class="vach"></i>
+      <span class="b3"><i class="num">3</i> Hoàn tất</span>
+    </div>
+
+    <!-- BƯỚC 1 -->
+    <section id="manChon" class="card">
+      <div class="tieu-de">
+        <h2>Xác định Tổ dân phố của gia đình</h2>
+        <div class="sub">Một mã QR dùng chung cho cả 23 tổ. Chọn tổ <b>hiện tại</b> (trước sắp xếp), hệ thống sẽ cho biết tổ mới của gia đình.</div>
+      </div>
+
+      <!-- 1a: chọn tổ cũ -->
+      <div id="b1cu">
+        <label class="lab">Tổ dân phố hiện tại của gia đình <span class="req">*</span></label>
+        <select id="selCu"><option value="">— Chọn tổ hiện tại —</option></select>
+        <div class="loi" id="loiCu">Vui lòng chọn tổ dân phố hiện tại của gia đình.</div>
+        <div class="nut"><button class="btn btn-chinh" id="btnTraCuu">Xem tổ mới của tôi →</button></div>
+        <button class="link-phu" id="linkBietMoi">Tôi đã biết tổ mới của mình →</button>
+      </div>
+
+      <!-- 1b: kết quả gộp nguyên -->
+      <div id="b1ok" style="display:none">
+        <div class="bang-bao bao-ok" id="baoOk"></div>
+        <div class="ds-ungvien" id="cardOkTo" style="margin-top:14px"></div>
+        <button class="link-phu" id="btnOkLai" style="color:var(--xam)">Chọn lại tổ khác</button>
+      </div>
+
+      <!-- 1c: tổ bị tách -->
+      <div id="b1tach" style="display:none">
+        <div class="bang-bao bao-tach" id="baoTach"></div>
+        <label class="lab">Bấm vào tổ mới của gia đình để cho ý kiến <span class="req">*</span></label>
+        <div class="ds-ungvien" id="dsUngVien"></div>
+        <button class="link-phu" id="btnTachLai" style="color:var(--xam)">Chọn lại tổ khác</button>
+      </div>
+
+      <!-- 1d: chọn thẳng tổ mới -->
+      <div id="b1moi" style="display:none">
+        <label class="lab">Bấm vào tổ dân phố mới của gia đình để cho ý kiến</label>
+        <div class="grid-to" id="gridMoi"></div>
+        <button class="link-phu" id="btnMoiLai" style="color:var(--xam)">← Quay lại</button>
+      </div>
+
+      <div class="admin-link"><button id="moAdmin">Dành cho cán bộ phường</button></div>
+    </section>
+
+    <!-- BƯỚC 2 -->
+    <section id="manPhieu" class="card" style="display:none">
+      <button class="quay" id="btnQuay">← Quay lại</button>
+      <div class="tieu-de">
+        <h2>Phiếu lấy ý kiến hộ gia đình</h2>
+        <div class="sub">về dự thảo Phương án sắp xếp Tổ dân phố trên địa bàn phường Ô Chợ Dừa</div>
+        <div class="meta" id="metaKH"></div>
+      </div>
+      <div class="bang-bao bao-ok" id="phieuTo" style="margin-top:14px"></div>
+      <label class="lab">Họ và tên người đại diện hộ gia đình <span class="req">*</span></label>
+      <input type="text" id="hoTen" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name">
+      <label class="lab">Địa chỉ thường trú / nơi ở hiện nay <span class="req">*</span></label>
+      <input type="text" id="diaChi" placeholder="Số nhà, ngõ, phố...">
+      <label class="lab" style="margin-top:22px">Nội dung lấy ý kiến – <span id="tenToLabel" style="color:var(--do)"></span></label>
+      <div id="dsNoiDung"></div>
+      <div class="cam-ket">Tôi đã được cung cấp, nghiên cứu nội dung dự thảo Phương án sắp xếp Tổ dân phố trên địa bàn phường Ô Chợ Dừa và tự nguyện tham gia ý kiến đối với các nội dung nêu trên.</div>
+      <div class="loi" id="loiPhieu"></div>
+      <div class="nut">
+        <button class="btn btn-chinh" id="btnNop">Gửi ý kiến</button>
+        <button class="btn btn-phu" id="btnIn">🖨 In phiếu giấy</button>
+      </div>
+      <div class="ghi-chu"><b>Ghi chú:</b><br>
+        1. Mỗi hộ chỉ cho ý kiến trên 01 phiếu; người cho ý kiến là người đại diện hộ.<br>
+        2. Chọn "Đồng ý" hoặc "Không đồng ý" cho từng nội dung; có ý kiến khác thì ghi rõ.<br>
+        3. Nội dung không chọn hoặc chọn cả hai sẽ không tính vào kết quả.<br>
+        4. Phiếu do UBND phường Ô Chợ Dừa ban hành; phát, thu, kiểm phiếu theo kế hoạch đã công khai.</div>
+    </section>
+
+    <!-- BƯỚC 3 -->
+    <section id="manXong" class="card" style="display:none">
+      <div class="xong"><div class="ic">✓</div><h2>Đã ghi nhận ý kiến</h2>
+        <p>Cảm ơn gia đình đã tham gia. Ý kiến của <b id="xongTen"></b> (<span id="xongTo"></span>) đã được gửi tới UBND phường Ô Chợ Dừa.</p>
+        <div class="nut" style="max-width:320px;margin:18px auto 0"><button class="btn btn-phu" id="btnXongVe">Hộ khác cho ý kiến</button></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="manAdmin" class="card admin" style="display:none">
+      <button class="quay" id="btnAdminVe">← Về trang điền phiếu</button>
+      <h2 style="color:var(--do);margin:4px 0 2px">Khu vực cán bộ phường</h2>
+      <p style="font-size:14px;color:var(--xam);margin-top:0">Tổng hợp phiếu, xuất Excel/CSV và tạo mã QR. <span class="pill">Chỉ cán bộ dùng</span></p>
+      <label class="lab">Đã nhận: <span id="soPhieu" style="color:var(--do)">0</span> phiếu</label>
+      <div class="row">
+        <button class="btn btn-chinh" style="flex:0 0 auto" id="btnCSV">⬇ Tải dữ liệu (CSV mở bằng Excel)</button>
+        <button class="btn btn-phu" style="flex:0 0 auto" id="btnXoa">Xóa dữ liệu phiên này</button>
+      </div>
+      <div id="bangDL"></div>
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--vien)">
+      <label class="lab">Tạo mã QR dùng chung cho cả 23 tổ</label>
+      <p style="font-size:13.5px;color:var(--xam);margin-top:0">Dán địa chỉ trang (sau khi đăng tải) rồi bấm tạo. In QR lên giấy mời, bảng tin, nhóm Zalo các tổ.</p>
+      <div class="row"><input type="text" id="urlQR" placeholder="https://..." style="flex:1;min-width:200px"><button class="btn btn-chinh" style="flex:0 0 auto" id="btnQR">Tạo QR</button></div>
+      <div id="qrbox"></div>
+    </section>
+
+    <section style="text-align: center;">
+        <h4>Quét QR để xem tài liệu</h4>
+        <img loading="lazy" src="https://drive.google.com/u/0/drive-viewer/AKGpihbz-8RD87QGtb1UYyC75qjmfuBm_F63XtzSJRBCz3KfexD3KwNbj5ZHLF1D6B8K3lBILc9al9T5XowWGi2HHeUyC6N7sKR-7K8=s2560?auditContext=forDisplay" class="ndfHFb-c4YZDc-HiaYvf-RJLb9c" alt="Displaying qr-99x99.png" width="99" height="99" aria-hidden="true">
+    </section>
+  </div>
+</div>
+
+<div class="print-only" id="banGiay"></div>
+
+<script>
+/* =========================================================================
+   ⚙️ CẤU HÌNH – CÁN BỘ CHỈNH Ở ĐÂY
+   ========================================================================= */
+const CONFIG = {
+  SUBMIT_ENDPOINT: "https://script.google.com/macros/s/AKfycbwZhdjEd0sBVRr432Etnkmt9EeTrtD6BzwIHNfqlfrGNOyuN9WiEF0-xrExhQoRo-_1/exec",   // dán URL Google Apps Script để đổ về Google Sheet; trống = lưu tạm + tải CSV
+  KE_HOACH: "Kèm theo Kế hoạch số: ......./KH-UBND ngày ... tháng ... năm 2026 của UBND phường Ô Chợ Dừa",
+  THOI_HAN: "Thời hạn thu phiếu: trước ... giờ ... phút, ngày ... tháng ... năm 2026.",
+};
+
+/* ===== BẢNG ÁNH XẠ (trích từ phương án 13_6.xlsx) =====
+   ANH_XA_SACH: tổ cũ gộp nguyên → tổ mới (suy ra tự động).
+   ANH_XA_TACH: tổ cũ bị tách → các tổ mới có thể thuộc (hỏi thêm).
+   ⚠️ Tổ cũ 53–57 đã gộp vào tổ 52 từ trước; dân khu này chọn "Tổ 52". */
+const ANH_XA_SACH = {2:1,4:1,5:2,7:3,8:3,9:5,10:5,12:6,16:4,17:4,18:4,19:4,20:4,22:9,25:8,26:7,27:7,28:10,29:13,30:8,32:11,35:16,36:14,37:8,39:13,40:13,41:10,42:10,43:5,44:12,45:12,46:12,47:18,48:18,49:16,50:17,51:17,52:21,58:19,59:20,60:21,61:21,62:20,63:22,64:22,65:22,66:19,68:23};
+const ANH_XA_TACH = {1:[1,2],3:[1,3],6:[1,2],11:[6,8,9],13:[6,9],14:[6,9],15:[4,6],21:[9,11],23:[9,11],24:[8,11,14],31:[11,15],33:[11,15],34:[11,15],38:[8,14],67:[19,23]};
+
+/* PHƯƠNG ÁN sáp nhập của 23 tổ mới (nội dung lấy ý kiến – mục 1). Trích từ Excel. */
+const PHUONG_AN = {
+ 1:"Sáp nhập một phần Tổ 1 (180 hộ), toàn bộ tổ 2 (348 hộ), một phần Tổ 3 (290 hộ), toàn bộ tổ 4 (437 hộ) và một phần tổ 6 (56 hộ).",
+ 2:"Sáp nhập phần còn lại Tổ 1 (172 hộ), toàn bộ tổ 5 (481 hộ) và một phần tổ 6 (623 hộ).",
+ 3:"Sáp nhập phần còn lại tổ 3 (237 hộ), toàn bộ tổ 7 (475 hộ) và toàn bộ tổ 8 (593 hộ).",
+ 4:"Sáp nhập một phần Tổ 15 (70 hộ), toàn bộ tổ 16 (209 hộ), toàn bộ tổ 17 (462 hộ), toàn bộ tổ 18 (296 hộ), toàn bộ tổ 19 (113 hộ), toàn bộ tổ 20 (52 hộ).",
+ 5:"Sáp nhập toàn bộ Tổ 9 (569 hộ), toàn bộ Tổ 10 (394 hộ), toàn bộ Tổ 43 (249 hộ).",
+ 6:"Sáp nhập một phần tổ 11 (117 hộ), toàn bộ Tổ 12 (293 hộ), một phần tổ 13 (96 hộ), một phần tổ 14 (180 hộ), phần còn lại tổ 15 (240 hộ).",
+ 7:"Sáp nhập toàn bộ tổ 26 (440 hộ), toàn bộ tổ 27 (497 hộ).",
+ 8:"Sáp nhập phần còn lại tổ 11 (146 hộ), một phần tổ 24 (250 hộ), toàn bộ tổ 25 (349 hộ), toàn bộ tổ 30 (337 hộ), toàn bộ tổ 37 (118 hộ), một phần tổ 38 (76 hộ).",
+ 9:"Sáp nhập phần còn lại tổ 11 (89 hộ), phần còn lại tổ 13 (150 hộ), phần còn lại tổ 14 (86 hộ), một phần tổ 21 (233 hộ), toàn bộ tổ 22 (255 hộ), một phần tổ 23 (210 hộ).",
+ 10:"Sáp nhập toàn bộ tổ 28 (382 hộ), toàn bộ tổ 41 (299 hộ), toàn bộ tổ 42 (291 hộ).",
+ 11:"Sáp nhập phần còn lại tổ 21 (155 hộ), phần còn lại tổ 23 (167 hộ), phần còn lại tổ 24 (76 hộ), một phần tổ 31 (234 hộ), toàn bộ tổ 32 (328 hộ), một phần tổ 33 (100 hộ), một phần tổ 34 (72 hộ).",
+ 12:"Sáp nhập toàn bộ tổ 44 (315 hộ), toàn bộ tổ 45 (410 hộ), toàn bộ tổ 46 (348 hộ).",
+ 13:"Sáp nhập toàn bộ tổ 29 (225 hộ), toàn bộ tổ 39 (390 hộ), toàn bộ tổ 40 (327 hộ).",
+ 14:"Sáp nhập phần còn lại tổ 24 (135 hộ), toàn bộ tổ 36 (448 hộ), phần còn lại tổ 38 (278 hộ).",
+ 15:"Sáp nhập phần còn lại tổ 31 (201 hộ), phần còn lại tổ 33 (374 hộ), một phần tổ 34 (320 hộ).",
+ 16:"Sáp nhập toàn bộ tổ 35 (393 hộ), toàn bộ tổ 49 (585 hộ).",
+ 17:"Sáp nhập toàn bộ tổ 50 (250 hộ), toàn bộ tổ 51 (589 hộ).",
+ 18:"Sáp nhập toàn bộ tổ 47 (520 hộ), toàn bộ tổ 48 (440 hộ).",
+ 19:"Sáp nhập toàn bộ tổ 58 (346 hộ), toàn bộ tổ 66 (399 hộ), một phần tổ 67 (279 hộ).",
+ 20:"Sáp nhập toàn bộ tổ 59 (412 hộ), toàn bộ tổ 62 (489 hộ).",
+ 21:"Sáp nhập toàn bộ tổ 52 (319 hộ), toàn bộ tổ 60 (400 hộ), toàn bộ tổ 61 (434 hộ).",
+ 22:"Sáp nhập toàn bộ tổ 63 (232 hộ), toàn bộ tổ 64 (346 hộ), toàn bộ tổ 65 (454 hộ).",
+ 23:"Sáp nhập phần còn lại tổ 67 (423 hộ), toàn bộ tổ 68 (707 hộ)."
+};
+
+/* RANH GIỚI từng tổ mới (mục 2). Hiện mới có tổ 23 (từ mẫu phường gửi);
+   các tổ khác cán bộ điền dần – để trống thì hiện "(đang cập nhật)". */
+const RANH_GIOI = {
+ 23:"Phía Bắc giáp phố Mai Anh Tuấn; Phía Tây giáp Trung tâm Chiếu phim Quốc gia; Phía Đông giáp phố Hoàng Cầu; Phía Nam giáp phố Thái Hà."
+};
+
+/* ====== sinh dữ liệu phiếu cho 23 tổ mới ====== */
+const DU_LIEU_TO = {};
+for(let n=1;n<=23;n++){
+  const nd=[ PHUONG_AN[n] || `[Cập nhật nội dung sáp nhập của Tổ ${n}]` ];
+  let r2=`Thành lập Tổ dân phố mới lấy tên gọi là TỔ DÂN PHỐ SỐ ${n}.`;
+  r2 += RANH_GIOI[n] ? ` Ranh giới Tổ dân phố số ${n}: ${RANH_GIOI[n]}` : ` Ranh giới: (đang cập nhật).`;
+  nd.push(r2);
+  DU_LIEU_TO[n]={so:n,noiDung:nd};
+}
+/* danh sách tổ cũ để chọn (gộp cả sạch + tách), sắp tăng dần */
+const DS_TO_CU = [...new Set([...Object.keys(ANH_XA_SACH),...Object.keys(ANH_XA_TACH)].map(Number))].sort((a,b)=>a-b);
+
+/* ========================== LOGIC ========================== */
+const $=s=>document.querySelector(s);
+let toCu=null, toMoi=null, yKien={}, submissions=[];
+
+/* --- bước 1: nạp danh sách tổ cũ --- */
+DS_TO_CU.forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent="Tổ "+n; $("#selCu").appendChild(o); });
+function veGridMoi(){ const g=$("#gridMoi"); g.innerHTML="";
+  for(let n=1;n<=23;n++){ const b=document.createElement("button"); b.className="o-to"; b.type="button"; b.textContent="Tổ "+n;
+    b.onclick=()=>{ toMoi=n; toCu=null; moPhieu(); };
+    g.appendChild(b);} }
+veGridMoi();
+
+function hien(id){ ["b1cu","b1ok","b1tach","b1moi"].forEach(x=>$("#"+x).style.display = x===id?"block":"none"); }
+
+/* tạo 1 "thẻ tổ" bấm được để vào thẳng phiếu */
+function theTo(n){
+  const b=document.createElement("button"); b.className="uv"; b.type="button";
+  b.style.width="100%"; b.style.textAlign="left"; b.style.alignItems="flex-start";
+  b.innerHTML=`<span style="flex:1"><b style="color:var(--do)">TỔ DÂN PHỐ SỐ ${n}</b> (mới)<small>${PHUONG_AN[n]||""}</small><small style="color:var(--xanh);font-weight:600;margin-top:4px">Bấm để cho ý kiến →</small></span>`;
+  b.onclick=()=>{ toMoi=n; moPhieu(); };
+  return b;
+}
+
+/* tra cứu từ tổ cũ */
+function traCuu(){
+  const v=$("#selCu").value;
+  if(!v){ $("#loiCu").style.display="block"; return; }
+  toCu=parseInt(v); $("#loiCu").style.display="none";
+  if(ANH_XA_SACH[toCu]!=null){
+    const n=ANH_XA_SACH[toCu]; toMoi=null;
+    $("#baoOk").innerHTML=`Theo phương án, hộ ở <b>Tổ ${toCu}</b> (hiện tại) sẽ thuộc <b>TỔ DÂN PHỐ SỐ ${n}</b> (mới).`;
+    const box=$("#cardOkTo"); box.innerHTML=""; box.appendChild(theTo(n));
+    hien("b1ok");
+  } else if(ANH_XA_TACH[toCu]){
+    const ds=ANH_XA_TACH[toCu]; toMoi=null;
+    $("#baoTach").innerHTML=`<b>Tổ ${toCu}</b> được tách về ${ds.length} tổ mới. Hộ thuộc tổ nào tùy theo vị trí nhà — bấm đúng tổ mới của gia đình theo hướng dẫn của tổ trưởng. Nếu chưa rõ, hãy liên hệ tổ trưởng để xác nhận.`;
+    const wrap=$("#dsUngVien"); wrap.innerHTML=""; ds.forEach(n=>wrap.appendChild(theTo(n)));
+    hien("b1tach");
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function moPhieu(){
+  if(!toMoi) return;
+  yKien={}; const t=DU_LIEU_TO[toMoi];
+  $("#tenToLabel").textContent=`Tổ dân phố số ${t.so}`;
+  $("#phieuTo").innerHTML = toCu ? `Tổ hiện tại: <b>Tổ ${toCu}</b> → Tổ mới: <b>TỔ DÂN PHỐ SỐ ${toMoi}</b>` : `Cho ý kiến về <b>TỔ DÂN PHỐ SỐ ${toMoi}</b> (mới)`;
+  $("#metaKH").innerHTML=CONFIG.KE_HOACH+"<br>"+CONFIG.THOI_HAN;
+  veNoiDung(t); setBuoc(2);
+}
+
+function veNoiDung(t){
+  const wrap=$("#dsNoiDung"); wrap.innerHTML="";
+  t.noiDung.forEach((nd,i)=>{
+    const box=document.createElement("div"); box.className="noi-dung";
+    box.innerHTML=`<div class="nd-head"><span class="stt">${i+1}</span><span>${nd}</span></div>
+      <div class="chon-y">
+        <label class="opt dy" data-i="${i}" data-v="dy"><input type="radio" name="nd${i}"><span class="tick"></span>Đồng ý</label>
+        <label class="opt kh" data-i="${i}" data-v="kh"><input type="radio" name="nd${i}"><span class="tick"></span>Không đồng ý</label>
+      </div>
+      <div class="nd-y-khac"><label>Ý kiến khác / kiến nghị (nếu có):</label><textarea data-khac="${i}" placeholder="Ghi rõ ý kiến..."></textarea></div>`;
+    wrap.appendChild(box);
+  });
+  wrap.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{
+    const i=o.dataset.i,v=o.dataset.v;
+    wrap.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>x.classList.remove("act"));
+    o.classList.add("act"); yKien[i]=Object.assign(yKien[i]||{},{chon:v});
+  }));
+  wrap.querySelectorAll("textarea[data-khac]").forEach(ta=>ta.addEventListener("input",()=>{ yKien[ta.dataset.khac]=Object.assign(yKien[ta.dataset.khac]||{},{khac:ta.value}); }));
+}
+
+async function nop(){
+  const ten=$("#hoTen").value.trim(), dc=$("#diaChi").value.trim(), t=DU_LIEU_TO[toMoi];
+  if(!ten||!dc){ baoLoi("Vui lòng nhập họ tên và địa chỉ của người đại diện hộ."); return; }
+  for(let i=0;i<t.noiDung.length;i++) if(!yKien[i]||!yKien[i].chon){ baoLoi(`Vui lòng chọn ý kiến cho nội dung số ${i+1}.`); return; }
+  $("#loiPhieu").style.display="none";
+  const rec={ thoiGian:new Date().toLocaleString("vi-VN"), toCu: toCu?("Tổ "+toCu):"(không khai)", toMoi:"Tổ "+t.so, hoTen:ten, diaChi:dc };
+  t.noiDung.forEach((nd,i)=>{ rec[`ND${i+1}_yKien`]=yKien[i].chon==="dy"?"Đồng ý":"Không đồng ý"; rec[`ND${i+1}_khac`]=(yKien[i].khac||"").trim(); });
+  const btn=$("#btnNop"); btn.disabled=true; btn.textContent="Đang gửi...";
+  let ok=true;
+  if(CONFIG.SUBMIT_ENDPOINT){ try{ await fetch(CONFIG.SUBMIT_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}); }catch(e){ ok=false; } }
+  submissions.push(rec); capNhatAdmin(); btn.disabled=false; btn.textContent="Gửi ý kiến";
+  if(!ok&&CONFIG.SUBMIT_ENDPOINT){ baoLoi("Mạng chập chờn, ý kiến đã lưu tạm. Vui lòng thử lại."); return; }
+  $("#xongTen").textContent=ten; $("#xongTo").textContent=`Tổ ${t.so}`; setBuoc(3);
+}
+function baoLoi(m){ const e=$("#loiPhieu"); e.textContent=m; e.style.display="block"; e.scrollIntoView({behavior:"smooth",block:"center"}); }
+
+function setBuoc(n){
+  $("#manChon").style.display=n===1?"block":"none";
+  $("#manPhieu").style.display=n===2?"block":"none";
+  $("#manXong").style.display=n===3?"block":"none";
+  $("#manAdmin").style.display="none"; $("#buocBar").style.display="flex";
+  ["b1","b2","b3"].forEach((c,idx)=>$("#buocBar ."+c).classList.toggle("on",idx<=n-1));
+  if(n===1) hien("b1cu");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function dungBanGiay(){
+  const t=DU_LIEU_TO[toMoi]||DU_LIEU_TO[23];
+  const hang=t.noiDung.map((nd,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${nd}</td><td style="width:55px"></td><td style="width:70px"></td><td style="width:150px"></td></tr>`).join("");
+  $("#banGiay").innerHTML=`
+    <div class="pp-head"><div class="c"><b>UBND PHƯỜNG Ô CHỢ DỪA</b><div class="pp-line"></div></div>
+      <div class="c"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><div style="text-decoration:underline">Độc lập - Tự do - Hạnh phúc</div></div></div>
+    <div class="pp-title">Phiếu lấy ý kiến hộ gia đình</div>
+    <div class="pp-sub">về dự thảo Phương án sắp xếp Tổ dân phố trên địa bàn phường Ô Chợ Dừa — TỔ DÂN PHỐ SỐ ${t.so}</div>
+    <div class="pp-note-it">(${CONFIG.KE_HOACH.replace("Kèm theo ","")})</div>
+    <div class="pp-field">Họ và tên người đại diện hộ gia đình: ...........................................................................</div>
+    <div class="pp-field">Địa chỉ thường trú/nơi ở hiện nay: .............................................................................</div>
+    <div class="pp-field"><b>${CONFIG.THOI_HAN}</b></div>
+    <table class="pp-tbl"><tr><th style="width:30px">TT</th><th>Nội dung lấy ý kiến</th><th>Đồng ý</th><th>Không đồng ý</th><th>Ý kiến khác/ kiến nghị</th></tr>${hang}</table>
+    <p style="margin-top:10px">Tôi đã được cung cấp, nghiên cứu nội dung dự thảo Phương án sắp xếp Tổ dân phố trên địa bàn phường Ô Chợ Dừa và tự nguyện tham gia ý kiến đối với các nội dung nêu trên.</p>
+    <div class="pp-sign"><div class="b"><i>Ô Chợ Dừa, ngày ... tháng ... năm 2026</i><br><b>Người đại diện hộ gia đình</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br></div></div>
+    <div class="pp-ghi">Ghi chú: 1. Mỗi hộ chỉ ghi ý kiến vào 01 phiếu. 2. Đánh dấu "X" vào một trong hai ô; có ý kiến khác thì ghi rõ. 3. Phiếu không xác định được ý kiến hoặc đánh dấu cả hai ô thì không tính. 4. Phiếu do UBND phường ban hành và đóng dấu treo.</div>`;
+}
+
+/* admin */
+function moAdmin(){ ["manChon","manPhieu","manXong"].forEach(m=>$("#"+m).style.display="none"); $("#manAdmin").style.display="block"; $("#buocBar").style.display="none"; capNhatAdmin(); window.scrollTo({top:0}); }
+function capNhatAdmin(){
+  $("#soPhieu").textContent=submissions.length; const wrap=$("#bangDL");
+  if(!submissions.length){ wrap.innerHTML="<p style='font-size:14px;color:var(--xam)'>Chưa có phiếu nào trong phiên này.</p>"; return; }
+  const cols=[...new Set(submissions.flatMap(r=>Object.keys(r)))];
+  wrap.innerHTML=`<table class="dl"><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>`+submissions.map(r=>`<tr>${cols.map(c=>`<td>${(r[c]||"").toString().replace(/</g,"&lt;")}</td>`).join("")}</tr>`).join("")+`</table>`;
+}
+function taiCSV(){ if(!submissions.length){ alert("Chưa có phiếu để xuất."); return; }
+  const cols=[...new Set(submissions.flatMap(r=>Object.keys(r)))]; const esc=v=>`"${(v||"").toString().replace(/"/g,'""')}"`;
+  const csv=[cols.join(","),...submissions.map(r=>cols.map(c=>esc(r[c])).join(","))].join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"})); a.download=`phieu-y-kien-ochodua-${Date.now()}.csv`; a.click(); }
+function taoQR(){ const url=$("#urlQR").value.trim(), box=$("#qrbox"); box.innerHTML=""; if(!url){ alert("Nhập địa chỉ trang trước."); return; } new QRCode(box,{text:url,width:220,height:220,colorDark:"#C8102E",colorLight:"#ffffff"}); }
+
+/* sự kiện */
+$("#btnTraCuu").onclick=traCuu;
+$("#linkBietMoi").onclick=()=>{ toCu=null; hien("b1moi"); };
+$("#btnOkLai").onclick=()=>{ $("#selCu").value=""; hien("b1cu"); };
+$("#btnTachLai").onclick=()=>{ $("#selCu").value=""; toMoi=null; hien("b1cu"); };
+$("#btnMoiLai").onclick=()=>{ toMoi=null; hien("b1cu"); };
+$("#btnQuay").onclick=()=>setBuoc(1);
+$("#btnNop").onclick=nop;
+$("#btnIn").onclick=()=>{ dungBanGiay(); window.print(); };
+$("#btnXongVe").onclick=()=>{ toCu=null; toMoi=null; $("#hoTen").value=""; $("#diaChi").value=""; $("#selCu").value=""; document.querySelectorAll("#gridMoi .o-to").forEach(x=>x.classList.remove("sel")); setBuoc(1); };
+$("#moAdmin").onclick=moAdmin;
+$("#btnAdminVe").onclick=()=>setBuoc(1);
+$("#btnCSV").onclick=taiCSV;
+$("#btnXoa").onclick=()=>{ if(confirm("Xóa toàn bộ phiếu trong phiên này?")){ submissions=[]; capNhatAdmin(); } };
+$("#btnQR").onclick=taoQR;
+</script>
+</body>
+</html>
